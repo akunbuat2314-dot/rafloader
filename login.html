@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOGIN - TIKTOK DOWNLOADER RAFLI</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+  body { background:#000; color:#fff; min-height:100vh; display:flex; justify-content:center; padding:20px 15px; border-top:5px solid #25F4EE; box-shadow: inset 0 5px 0 #FE2C55; }
+  .container { width:100%; max-width:400px; }
+  .logo-area { text-align:center; margin-top:25px; }
+  .logo-icon { font-size:60px; line-height:1; text-shadow:4px 4px 0 #FE2C55, -4px -4px 0 #25F4EE; }
+  .logo-area h1 { font-size:30px; margin-top:10px; }
+  .logo-area h1 .biru { color:#25F4EE; }
+  .logo-area h1 .merah { color:#FE2C55; }
+  .logo-area p { color:#aaa; font-size:13px; margin-top:6px; line-height:1.5; }
+  .tabs { display:flex; gap:8px; margin-top:22px; }
+  .tabs button { flex:1; padding:12px; border-radius:12px; border:2px solid #333; background:#111; color:#fff; font-weight:900; font-size:14px; cursor:pointer; }
+  .tabs button.aktif { background:#fff; color:#000; border-color:#fff; box-shadow:3px 3px 0 #25F4EE, -3px -3px 0 #FE2C55; }
+  .card { background:#fff; color:#000; border-radius:20px; padding:20px; margin-top:14px; box-shadow:0 0 0 2px #25F4EE, 0 0 0 4px #FE2C55; }
+  .card h2 { font-size:18px; text-align:center; }
+  .card .sub { font-size:12px; color:#666; text-align:center; margin:5px 0 15px; }
+  label { font-size:12px; font-weight:bold; color:#333; display:block; margin-top:10px; }
+  label span { float:right; color:#0066cc; cursor:pointer; font-size:11px; }
+  input { width:100%; padding:13px; margin-top:5px; border:2px solid #000; border-radius:12px; background:#f5f5f5; font-size:14px; outline:none; }
+  input:focus { border-color:#25F4EE; background:#fff; }
+  .btn { width:100%; padding:14px; margin-top:16px; border:2px solid #000; border-radius:12px; font-weight:900; font-size:15px; cursor:pointer; box-shadow:0 4px 0 #000; }
+  .btn:active { transform:translateY(2px); box-shadow:0 2px 0 #000; }
+  .btn-login { background:linear-gradient(90deg,#25F4EE,#FE2C55); color:#fff; text-shadow:1px 1px 0 #000; }
+  .btn-daftar { background:#000; color:#fff; }
+  .btn-lanjut { background:#00C853; color:#fff; font-size:16px; display:none; }
+  .pesan { display:none; padding:10px; border-radius:10px; font-size:13px; font-weight:bold; text-align:center; margin-bottom:12px; }
+  .pesan.error { display:block; background:#FFE5E5; color:#C00; }
+  .pesan.sukses { display:block; background:#D5FFE5; color:#007A33; }
+  .info-bawah { text-align:center; font-size:11px; color:#777; margin-top:16px; line-height:1.6; }
+  .footer { text-align:center; font-size:11px; color:#555; margin-top:18px; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo-area">
+    <div class="logo-icon">♪</div>
+    <h1><span class="biru">TIKTOK</span> <span class="merah">DOWNLOADER</span></h1>
+    <p>Download Video • Foto • MP3 TikTok<br>Login dulu biar akun lu ke-save!</p>
+  </div>
+
+  <div class="tabs">
+    <button id="tab-login" class="aktif" onclick="gantiTab('login')">LOGIN</button>
+    <button id="tab-daftar" onclick="gantiTab('daftar')">DAFTAR</button>
+  </div>
+
+  <div class="card" id="box-login">
+    <h2>👋 Selamat Datang Lagi!</h2>
+    <p class="sub">Masuk pake akun yang udah lu bikin</p>
+    <div class="pesan" id="pesan-login"></div>
+    <label>Username</label>
+    <input type="text" id="login-username" placeholder="Contoh: rafli_ganteng" autocomplete="username">
+    <label>Password <span onclick="lihatPass('login-password')">Lihat 👁️</span></label>
+    <input type="password" id="login-password" placeholder="Password lu" autocomplete="current-password">
+    <button class="btn btn-login" onclick="login()">MASUK / LOGIN →</button>
+    <p style="text-align:center; font-size:12px; color:#888; margin-top:12px;">Belum punya akun? <b style="color:#FE2C55; cursor:pointer;" onclick="gantiTab('daftar')">Daftar di sini</b></p>
+  </div>
+
+  <div class="card hidden" id="box-daftar">
+    <h2>✍️ Bikin Akun Baru</h2>
+    <p class="sub">Bikin username + password lu sendiri, gratis!</p>
+    <div class="pesan" id="pesan-daftar"></div>
+    <label>Username Baru</label>
+    <input type="text" id="daftar-username" placeholder="Contoh: rafli123 (tanpa spasi)" autocomplete="username">
+    <label>Password Baru <span onclick="lihatPass('daftar-password')">Lihat 👁️</span></label>
+    <input type="password" id="daftar-password" placeholder="Minimal 4 huruf / angka" autocomplete="new-password">
+    <label>Ulangi Password</label>
+    <input type="password" id="daftar-password2" placeholder="Ketik password lagi biar sama" autocomplete="new-password">
+    <button class="btn btn-daftar" onclick="daftar()">DAFTAR AKUN →</button>
+    <button class="btn btn-lanjut" id="btn-lanjut-tiktok" onclick="lanjutKeTiktok()">✅ LOGIN - LANJUT KE TIKTOK →</button>
+    <p style="text-align:center; font-size:12px; color:#888; margin-top:12px;">Udah punya akun? <b style="color:#25F4EE; cursor:pointer;" onclick="gantiTab('login')">Login di sini</b></p>
+  </div>
+
+  <p class="info-bawah">Akun lu disimpen di HP lu sendiri.<br>Jadi kalo tutup APK terus buka lagi, akunnya masih ada.<br>Username + password udah keisi sendiri, tinggal pencet LOGIN.<br>⚠️ Jangan pake password asli TikTok / IG lu ya!</p>
+  <p class="footer">BY <b>RAFLI</b> TIKTOK : Rafli_Modz & RAFLI_xit</p>
+</div>
+
+<script>
+  var akunBaruDibuat = '';
+  function ambilUsers(){ try{ return JSON.parse(localStorage.getItem('rafli_users') || '{}'); }catch(e){ return {}; } }
+  function simpanUsers(u){ localStorage.setItem('rafli_users', JSON.stringify(u)); }
+  function gantiTab(mode){
+    document.getElementById('tab-login').className = mode === 'login' ? 'aktif' : '';
+    document.getElementById('tab-daftar').className = mode === 'daftar' ? 'aktif' : '';
+    document.getElementById('box-login').classList.toggle('hidden', mode !== 'login');
+    document.getElementById('box-daftar').classList.toggle('hidden', mode !== 'daftar');
+    document.getElementById('pesan-login').className = 'pesan';
+    document.getElementById('pesan-daftar').className = 'pesan';
+  }
+  function lihatPass(id){ var el = document.getElementById(id); el.type = el.type === 'password' ? 'text' : 'password'; }
+  function tampilPesan(id, teks, sukses){
+    var el = document.getElementById(id);
+    el.textContent = teks;
+    el.className = 'pesan ' + (sukses ? 'sukses' : 'error');
+  }
+  function daftar(){
+    var user = document.getElementById('daftar-username').value.trim();
+    var pass = document.getElementById('daftar-password').value;
+    var pass2 = document.getElementById('daftar-password2').value;
+    if(!user || !pass){ tampilPesan('pesan-daftar', '❌ Username + Password harus diisi!'); return; }
+    if(user.includes(' ')){ tampilPesan('pesan-daftar', '❌ Username nggak boleh ada spasi!'); return; }
+    if(user.length < 3){ tampilPesan('pesan-daftar', '❌ Username minimal 3 huruf!'); return; }
+    if(pass.length < 4){ tampilPesan('pesan-daftar', '❌ Password minimal 4 huruf!'); return; }
+    if(pass !== pass2){ tampilPesan('pesan-daftar', '❌ Password-nya beda!'); return; }
+    var users = ambilUsers();
+    var key = user.toLowerCase();
+    if(users[key]){ tampilPesan('pesan-daftar', '❌ Username "' + user + '" udah dipake!'); return; }
+    users[key] = { nama: user, pass: pass };
+    simpanUsers(users);
+    akunBaruDibuat = user;
+    localStorage.setItem('rafli_last', JSON.stringify({ user: user, pass: pass }));
+    tampilPesan('pesan-daftar', '✅ Akun "' + user + '" berhasil dibuat!', true);
+    var btnLanjut = document.getElementById('btn-lanjut-tiktok');
+    btnLanjut.style.display = 'block';
+    btnLanjut.textContent = '✅ LOGIN SEBAGAI ' + user.toUpperCase() + ' - LANJUT KE TIKTOK →';
+    document.getElementById('daftar-username').value = '';
+    document.getElementById('daftar-password').value = '';
+    document.getElementById('daftar-password2').value = '';
+  }
+  function lanjutKeTiktok(){
+    if(!akunBaruDibuat){ alert('Daftar dulu!'); return; }
+    sessionStorage.setItem('rafli_login', akunBaruDibuat);
+    // PERBAIKAN: ABIS DAFTAR -> LEWAT LOADING DULU -> TIKTOK
+    window.location.href = 'loading.html?tujuan=tiktok.html';
+  }
+  function login(){
+    var user = document.getElementById('login-username').value.trim();
+    var pass = document.getElementById('login-password').value;
+    if(!user || !pass){ tampilPesan('pesan-login', '❌ Isi username + password dulu!'); return; }
+    var users = ambilUsers();
+    var akun = users[user.toLowerCase()];
+    if(!akun){ tampilPesan('pesan-login', '❌ Akun "' + user + '" nggak ketemu! Daftar dulu!'); return; }
+    if(akun.pass !== pass){ tampilPesan('pesan-login', '❌ Password salah!'); return; }
+    tampilPesan('pesan-login', '✅ Login berhasil! Lagi masuk...', true);
+    localStorage.setItem('rafli_last', JSON.stringify({ user: akun.nama, pass: akun.pass }));
+    sessionStorage.setItem('rafli_login', akun.nama);
+    // PERBAIKAN: PAS LOGIN -> LEWAT LOADING DULU -> TIKTOK
+    setTimeout(function(){ window.location.href = 'loading.html?tujuan=tiktok.html'; }, 800);
+  }
+  window.onload = function(){
+    sessionStorage.removeItem('rafli_login');
+    try{
+      var last = JSON.parse(localStorage.getItem('rafli_last') || 'null');
+      if(last && last.user){
+        document.getElementById('login-username').value = last.user;
+        document.getElementById('login-password').value = last.pass;
+        tampilPesan('pesan-login', '👋 Halo ' + last.user + '! Udah keisi, tinggal pencet LOGIN!', true);
+      }
+    }catch(e){}
+  };
+  document.getElementById('login-password').addEventListener('keyup', function(e){ if(e.key === 'Enter') login(); });
+  document.getElementById('daftar-password2').addEventListener('keyup', function(e){ if(e.key === 'Enter') daftar(); });
+</script>
+</body>
+</html>

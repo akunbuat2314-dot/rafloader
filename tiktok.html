@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAFLOADER - TikTok Downloader</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#000;color:#fff;padding:16px;border-top:5px solid #25F4EE;box-shadow:inset 0 5px 0 #FE2C55;min-height:100vh}
+  .wrap{max-width:420px;margin:0 auto}
+  .header{text-align:center}
+  .logo-tiktok{font-size:42px;font-weight:900;line-height:1}
+  .logo-tiktok span{color:#FE2C55}
+  .header h1{font-size:26px;margin-top:6px}
+  .header h1 .b{color:#25F4EE}
+  .header p{color:#aaa;font-size:12px;margin-top:4px;line-height:1.5}
+  .badge{display:inline-block;background:#111;border:1px solid #333;padding:6px 12px;border-radius:999px;font-size:11px;margin-top:8px}
+  .user-bar{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#000;border-radius:12px;padding:10px 12px;margin-top:12px;font-weight:bold;font-size:13px}
+  .user-bar button{padding:7px 12px;border-radius:8px;background:#FE2C55;color:#fff;border:1px solid #000;font-weight:bold;cursor:pointer}
+  .card{background:#fff;color:#000;border-radius:18px;padding:16px;margin-top:14px}
+  label{font-size:12px;font-weight:bold;display:block}
+  .link-box{display:flex;gap:8px;margin-top:6px}.link-box input{flex:1;padding:12px;border:2px solid #000;border-radius:12px;background:#f5f5f5;outline:none}
+  .btn-tempel{padding:12px;background:#000;color:#fff;border-radius:12px;font-weight:bold;cursor:pointer;white-space:nowrap}
+  .pilihan{display:flex;gap:8px;margin-top:8px}.pilihan button{flex:1;padding:10px;border:2px solid #000;border-radius:12px;background:#fff;font-weight:bold;cursor:pointer}
+  .pilihan button.aktif{background:#000;color:#fff}
+  .btn-download{width:100%;padding:14px;margin-top:12px;background:linear-gradient(90deg,#25F4EE,#FE2C55);color:#fff;border:2px solid #000;border-radius:12px;font-weight:900;cursor:pointer}
+  .btn-download:disabled{opacity:.5}
+  .hasil{display:none;margin-top:14px;background:#fff;color:#000;border-radius:16px;padding:14px;border:2px solid #000}
+  .hasil{display:none;margin-top:14px;background:#fff;color:#000;border-radius:16px;padding:14px;border:2px solid #000}
+  .cover{width:100%;border-radius:12px;display:none}
+  .btn-dl{width:100%;padding:12px;border-radius:12px;border:2px solid #000;font-weight:900;cursor:pointer;margin-top:8px;display:block;text-align:center}
+  .btn-mp4{background:#25F4EE}.btn-mp4wm{background:#FE2C55;color:#fff}.btn-mp3{background:#FFD600}
+  .caption-box{background:#FFF9C4;border:2px dashed #000;border-radius:12px;padding:12px;margin-top:12px}
+  .caption-btns{display:flex;gap:6px;margin-top:8px}.caption-btns button{flex:1;padding:9px;border-radius:8px;border:1px solid #000;font-weight:bold;cursor:pointer}
+  .galeri{margin-top:12px}.foto-item{border:2px solid #000;border-radius:12px;overflow:hidden;margin-top:8px}.foto-item img{width:100%;display:block}
+  .foto-aksi{display:flex;gap:6px;padding:8px}.foto-aksi button{flex:1;padding:10px;border-radius:8px;border:1px solid #000;font-weight:bold;cursor:pointer;font-size:12px}
+  .cara{background:#111;border-radius:16px;padding:14px;margin-top:14px;font-size:13px;line-height:1.6;color:#ddd}
+  .footer{text-align:center;font-size:11px;color:#777;margin:14px 0 5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="logo-tiktok">♪<span>RAFLOADER</span></div>
+    <h1><span class="b">TIKTOK</span> DOWNLOADER</h1>
+    <p>Video • Foto • MP3 • Caption • Link di Caption<br>MP4 • MP3 • FOTO • Gratis</p>
+    <div class="badge">@Rafli_Modz & @RAFLI_xit</div>
+  </div>
+  <div class="user-bar">
+    <span>👋 Halo, <b id="nama-user">User</b>!</span>
+    <button onclick="logout()">🚪 LOGOUT</button>
+  </div>
+  <div class="card">
+    <label>1. Salin Tautan Video TikTok, Terus Tempel Di Sini:</label>
+    <div class="link-box">
+      <input type="text" id="link" placeholder="https://www.tiktok.com/@.../video/...">
+      <button class="btn-tempel" onclick="tempel()">📋 Tempel</button>
+    </div>
+    <label style="display:block; margin-top:14px;">2. Pilih Format:</label>
+    <div class="pilihan">
+      <button id="btnMp4" class="aktif" onclick="pilih('mp4')">🎬 MP4<small>Video</small></button>
+      <button id="btnMp3" onclick="pilih('mp3')">🎵 MP3<small>Audio</small></button>
+      <button id="btnFoto" onclick="pilih('foto')">📸 FOTO<small>Foto Slide</small></button>
+    </div>
+    <button class="btn-download" id="btnProses" onclick="proses()">⬇️ AMBIL DARI TIKTOK</button>
+    <p id="status" style="font-size:13px; text-align:center; margin-top:10px; color:#FE2C55; font-weight:bold;"></p>
+  </div>
+  <div class="hasil" id="hasil">
+    <img id="coverImg" class="cover" src="" alt="" style="display:none;">
+    <video id="previewVideo" controls playsinline poster="" style="display:none; width:100%; border-radius:12px; max-height:420px; object-fit:contain; background:#000;"></video>
+    <h3 id="judulVideo">Judul Video</h3>
+    <p id="authorVideo">@username • TikTok</p>
+    <button class="btn-dl btn-mp4" onclick="downloadMP4()">⬇️ DOWNLOAD MP4 - TANPA WATERMARK</button>
+    <button class="btn-dl btn-mp4wm" onclick="downloadMP4WM()">⬇️ DOWNLOAD MP4 - DENGAN WATERMARK</button>
+    <button class="btn-dl btn-mp3" onclick="downloadMP3File()">⬇️ DOWNLOAD MP3 - AUDIO SAJA</button>
+    <div class="caption-box">
+      <h4>📝 CAPTION:</h4>
+      <p id="captionText">-</p>
+      <div class="caption-btns">
+        <button onclick="copyCaption()">📋 COPY CAPTION</button>
+        <button onclick="copyLinkAsli()">🔗 COPY LINK ASLI</button>
+      </div>
+      <div id="linkDiCaption" style="display:none; margin-top:10px;"><b>🔗 LINK DI CAPTION:</b><div id="listLinkCaption"></div></div>
+    </div>
+    <div class="galeri" id="galeriFoto">
+      <h4>📸 FOTO-FOTO NYA:</h4>
+      <div id="listFoto"></div>
+      <button onclick="downloadSemuaFoto()" style="width:100%; padding:12px; background:#000; color:#fff; border-radius:10px; font-weight:bold; cursor:pointer; margin-top:8px;">⬇️ DOWNLOAD SEMUA FOTO</button>
+    </div>
+  </div>
+  <div class="cara">
+    <b style="color:#25F4EE;">CARA PAKAI - RAFLOADER:</b><br>
+    1. Tempel link > Pilih MP4 / MP3 / FOTO<br>
+    2. Pencet AMBIL DARI TIKTOK<br>
+    3. Pencet DOWNLOAD > Masuk Folder Download<br>
+    4. Nama: RAFLOADER 1.mp4, RAFLOADER 2.mp4...<br>
+    5. MP3: RAFLOADER 1.mp3... Foto: RAFLOADER 1.jpg...<br><br>
+    <b style="color:#FE2C55;">⚠️</b> Pake buat video lu sendiri / udah izin ya.
+  </div>
+  <p class="footer">MADE BY RAFLI • RAFLOADER V2 FIX</p>
+</div>
+<script>
+  var formatPilih = 'mp4';
+  var dataVideo = null;
+  var captionSekarang = '';
+  var linkAsli = '';
+  var listFotoUrl = [];
+  window.onload = function(){
+    var login = sessionStorage.getItem('rafli_login');
+    // PERBAIKAN: kalo belum login, balik ke login.html (bukan index.html)
+    if(!login){ window.location.href = 'login.html'; }
+    else { document.getElementById('nama-user').innerText = login; }
+  };
+  function logout(){
+    sessionStorage.removeItem('rafli_login');
+    // PERBAIKAN SESUAI MAU LU: LOGOUT LANGSUNG KE LOGIN, NGGAK LEWAT LOADING
+    window.location.href = 'login.html';
+  }
+  function pilih(f){
+    formatPilih = f;
+    document.getElementById('btnMp4').className = f === 'mp4' ? 'aktif' : '';
+    document.getElementById('btnMp3').className = f === 'mp3' ? 'aktif' : '';
+    document.getElementById('btnFoto').className = f === 'foto' ? 'aktif' : '';
+  }
+  async function tempel(){
+    try{ var t = await navigator.clipboard.readText(); if(t) document.getElementById('link').value = t; }catch(e){ alert('Paste manual ya, tahan kolomnya terus Tempel!'); }
+  }
+  function copyCaption(){ navigator.clipboard.writeText(captionSekarang).then(function(){ alert('✅ Caption di-copy!'); }); }
+  function copyLinkAsli(){ navigator.clipboard.writeText(linkAsli).then(function(){ alert('✅ Link asli di-copy!'); }); }
+  function copyLinkCaption(url){ navigator.clipboard.writeText(url).then(function(){ alert('✅ Link foto di-copy!'); }); }
+  function cariLinkDiCaption(teks){
+    var box = document.getElementById('linkDiCaption');
+    var list = document.getElementById('listLinkCaption');
+    var links = (teks || '').match(/https?:\/\/[^\s]+/g);
+    if(links && links.length > 0){
+      box.style.display = 'block'; list.innerHTML = '';
+      links.forEach(function(l){
+        var a = document.createElement('a'); a.href = l; a.target = '_blank'; a.innerText = l;
+        a.style.display = 'block'; a.style.fontSize = '12px'; a.style.marginTop = '4px';
+        list.appendChild(a);
+      });
+    } else { box.style.display = 'none'; }
+  }
+  function lihatNomor(tipe){ return parseInt(localStorage.getItem('rafloader_download_' + tipe) || '0'); }
+  function naikkanNomor(tipe){
+    var n = lihatNomor(tipe) + 1;
+    localStorage.setItem('rafloader_download_' + tipe, n);
+    return n;
+  }
+  async function downloadFile(url, tipe){
+    if(!url){ alert('Link download-nya kosong, pencet AMBIL DARI TIKTOK dulu!'); return; }
+    var ext = tipe === 'mp4' ? 'mp4' : tipe === 'mp3' ? 'mp3' : 'jpg';
+    var nomorPreview = lihatNomor(tipe) + 1;
+    var namaFile = 'RAFLOADER ' + nomorPreview + '.' + ext;
+    document.getElementById('status').innerText = '⏳ Lagi download ' + namaFile + '...';
+    try{
+      const res = await fetch(url);
+      if(!res.ok) throw new Error('fetch gagal');
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = namaFile;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(blobUrl); }, 5000);
+      naikkanNomor(tipe);
+      document.getElementById('status').innerText = '✅ Berhasil! Cek Folder Download: ' + namaFile;
+      return;
+}catch(e){ console.log('Fetch gagal, pake cara langsung:', e); }
+    try{
+      var a2 = document.createElement('a');
+      a2.href = url;
+      a2.download = namaFile;
+      a2.target = '_blank';
+      a2.rel = 'noopener';
+      document.body.appendChild(a2);
+      a2.click();
+      a2.remove();
+      naikkanNomor(tipe);
+      document.getElementById('status').innerText = '✅ Download dimulai: ' + namaFile;
+    }catch(e2){
+      window.open(url, '_blank');
+      document.getElementById('status').innerText = '⚠️ Dibuka di tab baru!';
+    }
+  }
+  function downloadMP4(){ if(!dataVideo) return alert('Pencet AMBIL DARI TIKTOK dulu!'); downloadFile(dataVideo.play, 'mp4'); }
+  function downloadMP4WM(){ if(!dataVideo) return alert('Pencet AMBIL DARI TIKTOK dulu!'); downloadFile(dataVideo.wmplay, 'mp4'); }
+  function downloadMP3File(){ if(!dataVideo) return alert('Pencet AMBIL DARI TIKTOK dulu!'); downloadFile(dataVideo.music, 'mp3'); }
+  function downloadFotoSatu(url){ downloadFile(url, 'foto'); }
+  function downloadSemuaFoto(){
+    if(listFotoUrl.length === 0) return alert('Nggak ada foto!');
+    listFotoUrl.forEach(function(url, idx){
+      setTimeout(function(){ downloadFotoSatu(url); }, idx * 1000);
+    });
+  }
+  function tampilkanFoto(){
+    var container = document.getElementById('listFoto');
+    container.innerHTML = '';
+    listFotoUrl.forEach(function(url, idx){
+      var div = document.createElement('div');
+      div.className = 'foto-item';
+      var amanUrl = url.replace(/'/g, "%27");
+      div.innerHTML = '<img src="' + url + '" onclick="window.open(\'' + amanUrl + '\', \'_blank\')">' +
+        '<div class="foto-aksi">' +
+        '<button onclick="downloadFotoSatu(\'' + amanUrl + '\')" style="background:#25F4EE;">⬇️ DOWNLOAD FOTO ' + (idx+1) + '</button>' +
+        '<button onclick="copyLinkCaption(\'' + amanUrl + '\')" style="background:#fff;">📋 Copy Link Foto</button>' +
+        '</div>';
+      container.appendChild(div);
+    });
+  }
+  async function proses(){
+    var link = document.getElementById('link').value.trim();
+    if(!link.includes('tiktok.com')){ alert('Link-nya salah! Harus link tiktok.com'); return; }
+    linkAsli = link;
+    var status = document.getElementById('status');
+    var btn = document.getElementById('btnProses');
+    status.innerText = '⏳ Lagi ngambil video dari TikTok...';
+    btn.disabled = true;
+    document.getElementById('hasil').style.display = 'none';
+    listFotoUrl = [];
+    try{
+      var api = 'https://www.tikwm.com/api/?url=' + encodeURIComponent(link);
+      var res = await fetch(api);
+      var json = await res.json();
+      if(json.code !== 0 || !json.data) throw new Error('Video nggak ketemu / video private');
+      dataVideo = json.data;
+      var coverUrl = dataVideo.cover;
+      var title = dataVideo.title || 'Video TikTok';
+      var author = dataVideo.author ? '@' + dataVideo.author.unique_id : '@tiktok';
+      var authorName = dataVideo.author ? dataVideo.author.nickname : '';
+      captionSekarang = title;
+      document.getElementById('captionText').innerText = title;
+      cariLinkDiCaption(title);
+      if(dataVideo.images && dataVideo.images.length > 0){ listFotoUrl = dataVideo.images; }
+      else if(coverUrl){ listFotoUrl = [coverUrl]; }
+      tampilkanFoto();
+      var video = document.getElementById('previewVideo');
+      var cover = document.getElementById('coverImg');
+      if(dataVideo.images && dataVideo.images.length > 0){
+        video.style.display = 'none';
+        video.removeAttribute('src');
+        cover.style.display = 'block';
+        cover.src = coverUrl;
+      } else {
+        cover.style.display = 'none';
+        cover.removeAttribute('src');
+        video.style.display = 'block';
+        video.poster = coverUrl;
+        video.src = dataVideo.play;
+      }
+      document.getElementById('judulVideo').innerText = title;
+      document.getElementById('authorVideo').innerText = author + ' • ' + authorName;
+      document.getElementById('hasil').style.display = 'block';
+      status.innerText = '✅ Berhasil! Pencet DOWNLOAD, file-nya masuk Folder Download.';
+      document.getElementById('hasil').scrollIntoView({behavior:'smooth'});
+    }catch(err){
+      status.innerText = '❌ Gagal: ' + err.message;
+    }
+    btn.disabled = false;
+  }
+</script>
+</body>
+</html>
